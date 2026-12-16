@@ -4,6 +4,8 @@ const connect=require('../config/db')
 app.get('/',(res,req)=>{
     res.send('<h1>Hello</h1>');
 });
+
+
 connect();
 
 const port=3000; 
