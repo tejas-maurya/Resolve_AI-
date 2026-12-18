@@ -1,17 +1,32 @@
-const express=require('express')
-const app=express();
-const connect=require('../config/db')
+
+const express = require("express");
+const app = express();
+
+const { loadmail } = require("./Utils/loademail");
+const connect = require("../config/db");
+
 const authRoutes = require("./routes/SignupRoute");
+
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 app.use("/api/auth", authRoutes);
-app.get('/',(res,req)=>{
-    res.send('<h1>Hello</h1>');
-});
 
+const startServer = async () => {
+    try {
+        await connect();
+        await loadmail();
 
-connect();
+        const port = 3000;
 
-const port=3000; 
-app.listen(port ,()=>{
-    console.log(`server is running in port ${port}`)
-}) 
+        app.listen(port, () => {
+            console.log(`Server is running on port ${port}`);
+        });
+
+    } catch (error) {
+        console.error("Server startup failed:", error);
+        process.exit(1);
+    }
+};
+
+startServer();
